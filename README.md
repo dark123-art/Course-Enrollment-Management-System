@@ -195,5 +195,5 @@ Defined in [`backend/prisma/schema.prisma`](backend/prisma/schema.prisma):
 
 ## Live Deployment Links
 
-- **Live Backend URL:** _Pending deployment (e.g., Render / Railway)_
+- **Live Backend URL:** [https://course-enrollment-backend-feoa.onrender.com](https://course-enrollment-backend-feoa.onrender.com) (Health check: `/api/health`)
 - **Live Frontend URL:** _Pending frontend deployment_
