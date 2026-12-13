@@ -48,7 +48,11 @@ describe('Course Enrollment Management System API', () => {
     }
   });
 
-  it('GET /api/health confirms server and database are healthy', async () => {
+  it('GET / and GET /api/health confirm server and database are healthy', async () => {
+    const rootRes = await request(app).get('/');
+    assert.equal(rootRes.status, 200);
+    assert.equal(rootRes.body.success, true);
+
     const res = await request(app).get('/api/health');
     assert.equal(res.status, 200);
     assert.equal(res.body.success, true);

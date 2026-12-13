@@ -5,6 +5,8 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
+    "start:prod": "npx prisma db push --skip-generate && node src/server.js",
+    "build": "npm install && npx prisma generate && npx prisma db push",
     "dev": "node --watch src/server.js",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",

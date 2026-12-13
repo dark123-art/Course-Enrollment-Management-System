@@ -25,6 +25,20 @@ if (env.nodeEnv !== 'test') {
   app.use(morgan('dev'));
 }
 
+app.get('/', (_req, res) => {
+  res.status(200).json({
+    success: true,
+    name: 'Course Enrollment Management System API',
+    status: 'running',
+    health: '/api/health',
+    endpoints: {
+      auth: '/api/auth',
+      courses: '/api/courses',
+      enrollments: '/api/enrollments',
+    },
+  });
+});
+
 app.get('/api/health', async (_req, res, next) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
