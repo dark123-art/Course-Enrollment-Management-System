@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Enrollment Management System (FSD-23)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div id="app-shell">
+      <header id="navbar-root"></header>
+      <main id="main-root" class="container"></main>
+      <footer class="app-footer">
+        <div class="container footer-inner">
+          <span>Course Enrollment Management System &middot; FSD-23</span>
+          <span id="footer-api-info" class="mono muted"></span>
+        </div>
+      </footer>
+    </div>
+
+    <div id="modal-root" class="modal-backdrop hidden" aria-hidden="true"></div>
+    <div id="toast-root" class="toast-stack" aria-live="polite"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
