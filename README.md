@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-The **Course Enrollment Management System** is a role-based backend REST API that enables instructors to create and manage courses with enrollment start-date deadlines and enables students to browse available courses, enroll, and track their enrollment status.
+The **Course Enrollment Management System** is a full-stack, role-based web application that enables instructors to create and manage courses with enrollment start-date deadlines and enables students to browse available courses, enroll, and track their enrollment status.
 
 ### Critical Business Rule
 - **Enrollment Deadline Enforcement:** Enrollment is strictly **not allowed after the course `startDate`**. Any enrollment attempt after a course's start date is rejected (`400 Bad Request` with error code `ENROLLMENT_DEADLINE_PASSED`).
@@ -11,7 +11,8 @@ The **Course Enrollment Management System** is a role-based backend REST API tha
 
 ## Tech Stack Used
 
-- **Runtime:** Node.js (v22+)
+- **Frontend:** HTML5, CSS3, Modular Vanilla ES6+ JavaScript (zero-build SPA with JWT session & RBAC routing)
+- **Backend Runtime:** Node.js (v22+)
 - **Framework:** Express.js
 - **Database & ORM:** SQLite (local default) / PostgreSQL-compatible via **Prisma ORM**
 - **Authentication:** JSON Web Tokens (`jsonwebtoken`) + Password Hashing (`bcryptjs`)
@@ -61,6 +62,23 @@ Course-Enrollment-Management-System/
 │   │   └── api.test.js            # End-to-end API integration tests
 │   ├── .env.example
 │   └── package.json
+├── frontend/
+│   ├── css/
+│   │   └── styles.css             # Responsive UI theme & role dashboard styles
+│   ├── js/
+│   │   ├── components/
+│   │   │   ├── modal.js           # Reusable accessible modal dialog
+│   │   │   └── navbar.js          # Top nav, role chip, and API server switcher
+│   │   ├── views/
+│   │   │   ├── auth.js            # Login & Registration pages
+│   │   │   ├── instructor.js      # Instructor dashboard, course CRUD, roster view
+│   │   │   └── student.js         # Student dashboard, catalog, enroll & drop views
+│   │   ├── api.js                 # Fetch client with JWT header & error handling
+│   │   ├── app.js                 # Hash router & frontend RBAC guard
+│   │   ├── config.js              # Live / local API endpoint configuration
+│   │   ├── store.js               # Auth session & API status store
+│   │   └── utils.js               # Date formatting, escaping, status badges
+│   └── index.html                 # Application entry point
 ├── .gitignore
 └── README.md
 ```
@@ -190,6 +208,17 @@ Defined in [`backend/prisma/schema.prisma`](backend/prisma/schema.prisma):
    ```bash
    npm test
    ```
+
+7. **Run the frontend locally**
+   From the repository root, serve the static `frontend/` directory with any HTTP server (no build step required):
+   ```bash
+   python -m http.server 3000 -d frontend
+   ```
+   Or using Node/VS Code Live Server:
+   ```bash
+   npx serve frontend -p 3000
+   ```
+   Open `http://localhost:3000`. By default, the frontend connects to the live Render backend (`https://course-enrollment-backend-feoa.onrender.com`); click the **API Connected** pill in the top bar to switch to `http://localhost:5000` when testing against a local backend.
 
 ---
 
