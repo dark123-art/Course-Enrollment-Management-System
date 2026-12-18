@@ -1,5 +1,5 @@
-export const LIVE_API_URL = 'https://course-enrollment-backend-feoa.onrender.com';
-export const LOCAL_API_URL = 'http://localhost:5000';
+export const LIVE_API_URL = 'http://localhost:8080';
+export const LOCAL_API_URL = 'http://localhost:8080';
 
 const API_STORAGE_KEY = 'cems_api_base_url';
 

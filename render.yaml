@@ -1,20 +1,19 @@
 services:
   - type: web
-    name: course-enrollment-backend
-    runtime: node
+    name: course-enrollment-springboot
+    runtime: docker
     plan: free
     rootDir: backend
-    buildCommand: npm install && npx prisma generate
-    startCommand: npm run start:prod
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
-      - key: NODE_ENV
-        value: production
-      - key: DATABASE_URL
-        value: file:./dev.db
       - key: JWT_SECRET
         generateValue: true
-      - key: JWT_EXPIRES_IN
-        value: 7d
-      - key: CORS_ORIGIN
-        value: "*"
+      - key: SPRING_PROFILES_ACTIVE
+        value: mysql
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false

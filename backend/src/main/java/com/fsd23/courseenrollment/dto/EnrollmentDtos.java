@@ -1,0 +1,1 @@
+package com.fsd23.courseenrollment.dto; import jakarta.validation.constraints.*; public class EnrollmentDtos { public record Create(@NotNull @Positive Long courseId){} public record Status(@NotBlank String status){} }
