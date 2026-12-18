@@ -9,11 +9,3 @@ services:
     envVars:
       - key: JWT_SECRET
         generateValue: true
-      - key: SPRING_PROFILES_ACTIVE
-        value: mysql
-      - key: DATABASE_URL
-        sync: false
-      - key: DB_USERNAME
-        sync: false
-      - key: DB_PASSWORD
-        sync: false

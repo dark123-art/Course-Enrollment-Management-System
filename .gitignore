@@ -24,3 +24,7 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+target/
+backend/data/
+*.mv.db
+*.trace.db
