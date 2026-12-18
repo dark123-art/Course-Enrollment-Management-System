@@ -1,4 +1,4 @@
-export const LIVE_API_URL = 'http://localhost:8080';
+export const LIVE_API_URL = 'https://course-enrollment-springboot-6enj.onrender.com';
 export const LOCAL_API_URL = 'http://localhost:8080';
 
 const API_STORAGE_KEY = 'cems_api_base_url';
